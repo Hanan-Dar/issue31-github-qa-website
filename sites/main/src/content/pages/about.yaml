@@ -6,7 +6,7 @@ updatedAt: 2026-10-19
 blocks:
   - blockType: hero
     title: "About Issue31 GitHub QA"
-    lead: "A local plumbing and heating firm that people recommend to their friends. (timing test)"
+    lead: "A local plumbing and heating firm that people recommend to their friends."
 
   - blockType: split
     title: Our story
