@@ -13,7 +13,7 @@ blocks:
       - label: "Get a free quote"
         href: /contact
       - label: "See our services"
-        href: /services
+        href: /areas
     points:
       - Clear, written quotes before we start
       - We turn up when we say we will, every time
