@@ -8,7 +8,7 @@ blocks:
     variant: home
     eyebrow: "Plumbing and heating in Leeds"
     title: "Reliable plumbing and heating, done properly the first time"
-    lead: "A friendly Leeds plumber, here to check new sites on GitHub."
+    lead: "Honest plumbing for Leeds homes, tested on GitHub."
     buttons:
       - label: "Get a free quote"
         href: /contact
