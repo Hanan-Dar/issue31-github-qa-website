@@ -42,6 +42,9 @@ blocks:
     tone: white
     eyebrow: Why choose us
     title: "A local firm that treats your home like our own"
+    image:
+      src: /media/leeds-van.jpg
+      alt: Our plumbing van
     body: |
       We're a small, local team, so the person who quotes for your job is the person who answers the phone when you have a question.
 
