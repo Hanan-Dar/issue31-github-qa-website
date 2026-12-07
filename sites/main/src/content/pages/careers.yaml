@@ -1,0 +1,16 @@
+title: "Careers"
+seo:
+  title: "Apprentice Plumber Jobs in Leeds | Issue31"
+  description: "Issue31 GitHub QA is looking for an apprentice plumber in Leeds. Interested? Apply by email and tell us a little about yourself."
+updatedAt: 2026-12-07
+blocks:
+  - blockType: hero
+    title: "Apprentice plumber wanted in Leeds"
+    lead: "We're looking for an apprentice plumber to join us in Leeds."
+
+  - blockType: cta
+    title: "How to apply"
+    text: "Email us to apply. Tell us a little about yourself and why you're interested in becoming a plumber."
+    buttons:
+      - label: "Email your application"
+        href: "mailto:hananfdar@gmail.com?subject=Apprentice%20plumber%20application"
