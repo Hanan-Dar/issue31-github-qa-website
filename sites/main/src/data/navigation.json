@@ -4,6 +4,7 @@
     { "label": "Areas covered", "href": "/areas" },
     { "label": "Reviews", "href": "/reviews" },
     { "label": "About", "href": "/about" },
+    { "label": "Careers", "href": "/careers" },
     { "label": "Contact", "href": "/contact" }
   ],
   "cta": { "label": "Get a quote", "href": "/contact" },

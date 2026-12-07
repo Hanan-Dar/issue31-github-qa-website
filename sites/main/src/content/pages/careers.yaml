@@ -1,0 +1,33 @@
+title: "Careers"
+seo:
+  title: "Careers at Issue31 GitHub QA | Apprentice plumber in Leeds"
+  description: "We're looking for an apprentice plumber to join our team in Leeds. Find out what the role involves and how to apply by email."
+updatedAt: 2026-12-07
+blocks:
+  - blockType: hero
+    eyebrow: Careers
+    title: Apprentice plumber wanted in Leeds
+    lead: "Want to learn plumbing and heating from a local team? We're looking for an apprentice to join us."
+
+  - blockType: split
+    tone: white
+    eyebrow: The role
+    title: Learn the trade with us
+    body: |
+      You'll work alongside our experienced plumbers on everyday jobs across Leeds, from boiler servicing and repairs to bathroom installations.
+
+      We'll teach you to work tidily, explain things clearly to customers and put every job right first time.
+    highlight:
+      title: How to apply
+      items:
+        - Email us at hananfdar@gmail.com
+        - Tell us a little about yourself
+        - Say why you'd like to be an apprentice plumber
+        - We'll be in touch to talk next steps
+
+  - blockType: cta
+    title: Interested? Get in touch
+    text: "Send us an email with a few words about yourself and why you'd like to train as a plumber."
+    buttons:
+      - label: Email us
+        href: mailto:hananfdar@gmail.com

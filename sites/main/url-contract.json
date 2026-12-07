@@ -18,6 +18,12 @@
     "why": "built page"
   },
   {
+    "path": "/careers",
+    "expect": 200,
+    "kind": "page",
+    "why": "built page"
+  },
+  {
     "path": "/contact",
     "expect": 200,
     "kind": "page",
