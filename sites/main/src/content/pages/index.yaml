@@ -82,7 +82,7 @@ blocks:
         rating: 5
       - quote: "A third real review. Short and specific works best: what was done, and how it went."
         name: Sample review
-        detail: "Emergency call-out"
+        detail: "Emergency visit"
         rating: 5
 
   - blockType: areas
@@ -97,7 +97,7 @@ blocks:
       - question: Do you charge for quotes?
         answer: No. Quotes are free, and we put every price in writing before any work starts.
       - question: How soon can you come out?
-        answer: For emergencies we aim to come the same day. For other work we'll agree a date that suits you.
+        answer: For emergencies we aim to visit the next day. For other work we'll agree a date that suits you.
       - question: Do you guarantee your work?
         answer: Yes. Every job is guaranteed, and we'll come back and put it right if anything isn't as it should be.
 
