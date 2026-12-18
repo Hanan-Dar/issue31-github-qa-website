@@ -62,8 +62,13 @@
 // /_editor/api/write/upload-grant, with their token), and the editor names the file. Craeft never
 // holds a key to the site's account; the file goes straight from the browser into the site's bucket.
 // Without MEDIA nothing changes (/_editor/media/status says uploads are off).
+//
+// v12, the test address once the site has its domain (decision 183): Craeft sets the secret
+// CRAEFT_LIVE_HOST to the site's domain when one is connected; from then on the live site's other
+// workers.dev address answers with `X-Robots-Tag: noindex`, so search engines don't list it beside
+// the domain. Without the secret (no domain yet) nothing changes.
 
-export const EDITOR_KIT_VERSION = 11;
+export const EDITOR_KIT_VERSION = 12;
 
 /** Where uploads are served from (v11): /uploads/<name>, the R2 key without the leading slash. */
 const UPLOADS = "/uploads/";
@@ -154,6 +159,8 @@ export interface EditorKitEnv {
   EDITOR_SITE_KEY?: string;
   /** v11: the site's R2 bucket for uploaded videos (served at /uploads/*). */
   MEDIA?: R2Bucket;
+  /** v12: the site's domain (a secret Craeft sets): its workers.dev address is then kept out of search. */
+  CRAEFT_LIVE_HOST?: string;
 }
 
 /** An uploaded file from the site's bucket (v11): byte ranges, conditional requests, a year's caching. */
@@ -430,6 +437,11 @@ export function withEditor<E extends EditorKitEnv>(
         req = new Request(req, { headers }) as typeof req;
       }
       res ??= await inner(req, env, ctx);
+      // v12: on the live site's workers.dev address once it has its domain, search engines stay away.
+      if (!enabled && env.CRAEFT_LIVE_HOST && url.hostname !== env.CRAEFT_LIVE_HOST && url.hostname.endsWith(".workers.dev")) {
+        res = new Response(res.body, res);
+        res.headers.set("X-Robots-Tag", "noindex");
+      }
       // The live site: the "Edit this page" button, only for browsers with the admin hint.
       if (!enabled) {
         if (!ADMIN_HINT.test(cookie) || req.method !== "GET" || !(res.headers.get("Content-Type") ?? "").includes("text/html")) return res;

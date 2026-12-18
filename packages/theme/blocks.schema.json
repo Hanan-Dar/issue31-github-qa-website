@@ -12762,6 +12762,15 @@
               "airy"
             ]
           },
+          "width": {
+            "title": "Page width",
+            "description": "How wide the content is on big screens: standard (1152px) or wide (1400px). Text keeps a comfortable line length either way.",
+            "type": "string",
+            "enum": [
+              "standard",
+              "wide"
+            ]
+          },
           "buttons": {
             "title": "Main buttons",
             "description": "Filled with the main colour, or outlined in it.",
