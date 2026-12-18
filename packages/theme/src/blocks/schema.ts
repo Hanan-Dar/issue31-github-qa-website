@@ -1218,7 +1218,7 @@ export const SiteStyle = z
         width: z
           .enum(["standard", "wide"])
           .optional()
-          .meta({ title: "Page width", description: "How wide the content is on big screens: standard (1152px) or wide (1400px). Text keeps a comfortable line length either way." }),
+          .meta({ title: "Page width", description: "Standard (in steps by screen size, up to 1536px) or wide (fills the screen up to 1400px). Text keeps a comfortable line length either way." }),
         buttons: z.enum(["filled", "outline"]).optional().meta({ title: "Main buttons", description: "Filled with the main colour, or outlined in it." }),
         headingSize: z.enum(["smaller", "normal", "larger"]).optional().meta({ title: "Heading size" }),
         headingWeight: z.enum(["regular", "semibold", "bold"]).optional().meta({ title: "Heading weight" }),

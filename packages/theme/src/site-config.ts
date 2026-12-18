@@ -29,7 +29,7 @@ export const LOOK = {
   corners: ["square", "soft", "round"],
   shadows: ["none", "soft", "strong"],
   spacing: ["compact", "normal", "airy"],
-  /** How wide the content is on big screens: standard 72rem (1152px), wide 87.5rem (1400px). */
+  /** The page's width: standard (in steps by screen, up to 1536px) or wide (fills the screen up to 1400px). */
   width: ["standard", "wide"],
   buttons: ["filled", "outline"],
   headingSize: ["smaller", "normal", "larger"],

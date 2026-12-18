@@ -12764,7 +12764,7 @@
           },
           "width": {
             "title": "Page width",
-            "description": "How wide the content is on big screens: standard (1152px) or wide (1400px). Text keeps a comfortable line length either way.",
+            "description": "Standard (in steps by screen size, up to 1536px) or wide (fills the screen up to 1400px). Text keeps a comfortable line length either way.",
             "type": "string",
             "enum": [
               "standard",
