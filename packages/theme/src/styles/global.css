@@ -80,10 +80,8 @@
 }
 
 @layer components {
-  /* The page's width: the site's look (look.width, site-config.ts) sets --look-page-width; 72rem without. */
   .container {
     @apply mx-auto w-full px-5 sm:px-8;
-    max-width: var(--look-page-width, 72rem);
   }
   .eyebrow {
     @apply text-sm font-semibold text-primary-ink;
@@ -309,6 +307,39 @@ craeft-compare[data-ready] [data-after] {
 /* The handle is dragged sideways on touch screens too: the browser neither scrolls nor pans for it. */
 craeft-compare[data-ready] [data-handle] {
   touch-action: none;
+}
+
+/* The page's width. Tailwind's own container steps it by screen (640, 768, 1024, 1280, 1536px), and
+   its layer wins over the components layer, so the width is set here, outside the layers. A site's look
+   (look.width "wide", site-config.ts) sets --look-page-width: the page then fills the screen up to it
+   (rundum's redesign, 87.5rem). Without it, the same steps as Tailwind's, as sites made before have. */
+.container {
+  max-width: var(--look-page-width, 100%);
+}
+@media (width >= 40rem) {
+  .container {
+    max-width: var(--look-page-width, 40rem);
+  }
+}
+@media (width >= 48rem) {
+  .container {
+    max-width: var(--look-page-width, 48rem);
+  }
+}
+@media (width >= 64rem) {
+  .container {
+    max-width: var(--look-page-width, 64rem);
+  }
+}
+@media (width >= 80rem) {
+  .container {
+    max-width: var(--look-page-width, 80rem);
+  }
+}
+@media (width >= 96rem) {
+  .container {
+    max-width: var(--look-page-width, 96rem);
+  }
 }
 
 /* A post with its sidebar (routes/blog/post.astro, the "post-sidebar" widget area): under the text on
