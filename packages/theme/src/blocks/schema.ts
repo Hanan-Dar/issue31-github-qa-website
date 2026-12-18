@@ -1215,6 +1215,10 @@ export const SiteStyle = z
         corners: z.enum(["square", "soft", "round"]).optional().meta({ title: "Corners", description: "Of cards, buttons and pictures." }),
         shadows: z.enum(["none", "soft", "strong"]).optional().meta({ title: "Shadows", description: "Under cards." }),
         spacing: z.enum(["compact", "normal", "airy"]).optional().meta({ title: "Spacing", description: "Above and below each section." }),
+        width: z
+          .enum(["standard", "wide"])
+          .optional()
+          .meta({ title: "Page width", description: "How wide the content is on big screens: standard (1152px) or wide (1400px). Text keeps a comfortable line length either way." }),
         buttons: z.enum(["filled", "outline"]).optional().meta({ title: "Main buttons", description: "Filled with the main colour, or outlined in it." }),
         headingSize: z.enum(["smaller", "normal", "larger"]).optional().meta({ title: "Heading size" }),
         headingWeight: z.enum(["regular", "semibold", "bold"]).optional().meta({ title: "Heading weight" }),

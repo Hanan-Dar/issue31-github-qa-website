@@ -29,6 +29,8 @@ export const LOOK = {
   corners: ["square", "soft", "round"],
   shadows: ["none", "soft", "strong"],
   spacing: ["compact", "normal", "airy"],
+  /** How wide the content is on big screens: standard 72rem (1152px), wide 87.5rem (1400px). */
+  width: ["standard", "wide"],
   buttons: ["filled", "outline"],
   headingSize: ["smaller", "normal", "larger"],
   headingWeight: ["regular", "semibold", "bold"],
@@ -43,6 +45,7 @@ export interface Look {
   corners?: Pick1<"corners">;
   shadows?: Pick1<"shadows">;
   spacing?: Pick1<"spacing">;
+  width?: Pick1<"width">;
   buttons?: Pick1<"buttons">;
   headingSize?: Pick1<"headingSize">;
   headingWeight?: Pick1<"headingWeight">;
@@ -185,6 +188,7 @@ export function lookVars(look: Look = {}): Record<string, string> {
   if (look.shadows === "strong") v["--look-shadow-card"] = "0 2px 4px rgb(16 24 40 / 0.06), 0 18px 40px -16px rgb(16 24 40 / 0.28)";
   if (look.spacing === "compact") [v["--look-section-y"], v["--look-section-y-lg"]] = ["3rem", "4rem"];
   if (look.spacing === "airy") [v["--look-section-y"], v["--look-section-y-lg"]] = ["5.5rem", "8rem"];
+  if (look.width === "wide") v["--look-page-width"] = "87.5rem";
   if (look.buttons === "outline") {
     v["--look-btn-bg"] = "transparent";
     v["--look-btn-fg"] = "var(--brand-primary-ink)";

@@ -16,11 +16,13 @@ export const getStaticPaths = (async () => {
   return pages
     .filter((p) => p.id !== "index")
     .map((page) => {
-      // Breadcrumb: each parent named by its page's title (Services › Boiler repairs).
+      // Breadcrumb: each parent named by its page's title (Services › Boiler repairs). A folder with
+      // no page of its own (/authors above /authors/sam) isn't in it: its link would go nowhere.
       const parts = page.id.split("/");
-      const crumbs: Crumb[] = parts.map((_, i) => {
+      const crumbs: Crumb[] = parts.flatMap((_, i) => {
         const id = parts.slice(0, i + 1).join("/");
-        return { name: titles.get(id) ?? parts[i].replace(/-/g, " "), path: pagePath(id) };
+        if (i < parts.length - 1 && !titles.has(id)) return [];
+        return [{ name: titles.get(id) ?? parts[i].replace(/-/g, " "), path: pagePath(id) }];
       });
       // The pages directly under this one, listed for search engines on hub pages.
       const children = pages

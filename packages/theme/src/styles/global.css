@@ -80,8 +80,10 @@
 }
 
 @layer components {
+  /* The page's width: the site's look (look.width, site-config.ts) sets --look-page-width; 72rem without. */
   .container {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full px-5 sm:px-8;
+    max-width: var(--look-page-width, 72rem);
   }
   .eyebrow {
     @apply text-sm font-semibold text-primary-ink;
@@ -233,6 +235,12 @@
   .prose-site blockquote {
     @apply border-l-4 border-primary pl-4 italic;
   }
+  /* An SVG in the words has no size of its own, so it filled the column: imported client logos
+     (#48). Kept to a logo's height; photos keep their own width. */
+  .prose-site img[src$=".svg"] {
+    max-height: 4rem;
+    width: auto;
+  }
   .tone-dark .prose-site,
   .tone-dark .prose-site strong {
     @apply text-white/90;
@@ -307,7 +315,7 @@ craeft-compare[data-ready] [data-handle] {
    phones; beside it on wide screens, the post's title lined up with its text and the page as wide as
    other pages. Outside the layers, so it wins over the post's own max-w-3xl. */
 .post-sidebar-on :is(.post-head, .post-body) {
-  max-width: 72rem;
+  max-width: var(--look-page-width, 72rem);
 }
 .post-sidebar-on .post-head > * {
   max-width: 48rem;
@@ -377,7 +385,7 @@ html[data-design="premium"] .hero-home .hero-copy > :is(div, ul) {
 }
 html[data-design="premium"] .hero-home .hero-media {
   aspect-ratio: 21 / 9;
-  max-width: 72rem;
+  max-width: var(--look-page-width, 72rem);
 }
 html[data-design="premium"] .h-display {
   letter-spacing: -0.025em;
