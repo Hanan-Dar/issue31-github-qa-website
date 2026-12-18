@@ -6,8 +6,5 @@
   "fonts": {
     "heading": "Outfit",
     "body": "Inter"
-  },
-  "look": {
-    "width": "wide"
   }
 }
