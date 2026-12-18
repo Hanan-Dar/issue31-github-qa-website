@@ -47,8 +47,12 @@ export function siteTheme(site: SiteConfig): AstroIntegration {
   return {
     name: "@site/theme",
     hooks: {
-      "astro:config:setup": ({ injectRoute, updateConfig, config, command }) => {
+      "astro:config:setup": ({ injectRoute, updateConfig, config, command, addWatchFile }) => {
         root = config.root;
+        // The site's settings, colours, fonts and look are read once, here, into the theme's CSS
+        // variables and config: `astro dev` (Craeft's live preview) starts again when they change,
+        // so Site styles or Chat changing them shows before Publish, not only after a build.
+        for (const f of ["site.config.ts", "src/data/style.json", "src/data/business.json"]) addWatchFile(new URL(`./${f}`, config.root));
         if (config.site !== site.origin) throw new Error(`astro.config "site" (${config.site}) must equal site.config origin (${site.origin})`);
         // Every URL has no trailing slash (/about, not /about/); changing this changes every URL.
         if (config.trailingSlash !== "never" || config.build.format !== "file")
